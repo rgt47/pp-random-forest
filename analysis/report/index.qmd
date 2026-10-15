@@ -3,13 +3,12 @@ title: "Palmer Penguins Part 5: Random Forest versus Linear Models"
 author: "Ronald G. Thomas"
 date: "2025-01-05"
 categories: [r, random-forest, machine-learning, model-selection]
-description: "A head-to-head comparison reveals that a random forest outperforms the linear model by only two percentage points, prompting reflection on the interpretability-performance tradeoff."
+description: "A head-to-head comparison reveals that a random forest outperforms the linear model by only about one and a half percentage points, prompting reflection on the interpretability-performance tradeoff."
 image: "media/images/hero.png"
 document-type: "blog"
 draft: false
 execute:
   echo: true
-  eval: false
   warning: false
   message: false
 cluster: penguins-arc
@@ -28,11 +27,11 @@ under open license.*
 
 ::: {.callout-note}
 **Palmer Penguins Series:** This is part 5 of 5:
-[Part 1](/posts/08-palmerpenguinspart1/) |
-[Part 2](/posts/09-palmerpenguinspart2/) |
-[Part 3](/posts/10-palmerpenguinspart3/) |
-[Part 4](/posts/11-palmerpenguinspart4/) |
-[Part 5](/posts/12-palmerpenguinspart5/)
+[Part 1](/posts/pp-eda/) |
+[Part 2](/posts/pp-multiple-regression/) |
+[Part 3](/posts/pp-cross-validation/) |
+[Part 4](/posts/pp-diagnostics/) |
+[Part 5](/posts/pp-random-forest/)
 :::
 
 # Introduction
@@ -41,15 +40,17 @@ Whether a random forest meaningfully outperforms a
 linear model remains unclear until a careful head-to-
 head comparison is conducted. Throughout this series,
 the species-aware linear model has consistently
-delivered an R-squared of approximately 0.86,
+delivered a cross-validated R-squared of
+approximately 0.86,
 survived cross-validation with minimal degradation,
 and passed every diagnostic check devised. The
 natural question for the finale was whether a more
 flexible algorithm could do substantially better.
 
 The answer is somewhat unexpected. The random forest
-improved R-squared by roughly two percentage points,
-from about 0.86 to about 0.88, despite having access
+improved R-squared by about one and a half
+percentage points, from 0.856 to 0.871, despite
+having access
 to additional predictors and making no assumptions
 about linearity. That narrow gap prompts careful
 reflection on when additional model complexity is
@@ -350,13 +351,22 @@ kable(
 )
 ```
 
-Both models agree that flipper length and species
-are the most important determinants of body mass.
-The linear model additionally provides the direction
-and magnitude of each effect (e.g., each millimeter
-of flipper length adds approximately 15-20 grams),
-which the random forest importance scores alone
-cannot convey.
+The two rankings do not agree, and the disagreement
+is instructive. The random forest puts sex at the top,
+followed by the Gentoo indicator and flipper length,
+because it had access to sex and island, which the
+linear model here does not use. The linear model's
+largest coefficients belong to the species terms.
+Note also that the two tables are not measuring the
+same thing: the random forest scores are scaled
+permutation importances, while the linear estimates
+are effects in grams per unit of their own predictor,
+so a 20 g/mm flipper slope and a 965 g Gentoo offset
+cannot be compared directly by magnitude. What the
+linear model adds is the direction and size of each
+effect with an interval (each millimeter of flipper
+length adds about 20 g, 95% CI 14 to 26), which an
+importance score alone cannot convey.
 
 # Model Selection Guidelines
 
@@ -468,11 +478,11 @@ series_summary <- tibble(
     "Random Forest versus Linear Models"
   ),
   Key_result = c(
-    "R-squared = 0.759 (flipper only)",
-    "R-squared = 0.863 (added species)",
-    "CV confirms robust generalisation",
-    "All four assumptions satisfied",
-    "RF gains only ~2 pp over linear"
+    "R-squared = 0.762 (flipper only)",
+    "R-squared = 0.849 (added species)",
+    "CV confirms robust generalization",
+    "Diagnostics clear; no influential outliers",
+    "RF gains only ~1.5 pp over linear"
   )
 )
 
@@ -545,7 +555,7 @@ visible in the foreground and mountains behind"}
   structure.
 - The largest single improvement in the entire series
   came from adding species to the model in Part 2
-  (R-squared from 0.76 to 0.86), not from adopting
+  (R-squared from 0.76 to 0.85), not from adopting
   a more complex algorithm.
 - For well-behaved ecological data with moderate
   sample sizes, linear models with appropriate
@@ -685,17 +695,13 @@ alternative.
 **Series posts:**
 
 - [Part 1: EDA and Simple
-  Regression](../08-palmerpenguinspart1/
-  palmerpenguinspart1/)
+  Regression](../pp-eda/)
 - [Part 2: Multiple Regression and Species
-  Effects](../09-palmerpenguinspart2/
-  palmerpenguinspart2/)
+  Effects](../pp-multiple-regression/)
 - [Part 3: Cross-Validation and Model
-  Comparison](../10-palmerpenguinspart3/
-  palmerpenguinspart3/)
+  Comparison](../pp-cross-validation/)
 - [Part 4: Model Diagnostics and
-  Interpretation](../11-palmerpenguinspart4/
-  palmerpenguinspart4/)
+  Interpretation](../pp-diagnostics/)
 
 **Key resources:**
 
