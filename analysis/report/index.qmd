@@ -105,6 +105,10 @@ Feedback section at the end.
 
 *Visual interlude before the technical content.*
 
+![A grove of bare trees in snow, each branching differently.](media/images/ambiance1.jpg){.img-fluid
+fig-alt="Group of penguins near the Antarctic
+shoreline with water and rocks in the background"}
+
 # Prerequisites and Setup
 
 This analysis loads the same core packages used
@@ -227,11 +231,9 @@ which we examine in the feature importance section
 below.
 
 ![Penguins gathered near the
-shore](media/images/ambiance2.png){.img-fluid
+shore](media/images/ambiance2.jpg){.img-fluid
 fig-alt="Group of penguins near the Antarctic
 shoreline with water and rocks in the background"}
-
-*Midpoint pause before the comparison results.*
 
 # Head-to-Head Comparison
 
@@ -535,11 +537,9 @@ yielded only marginal improvements.
    choosing the model.
 
 ![Antarctic landscape with penguins in the
-distance](media/images/ambiance3.png){.img-fluid
+distance](media/images/ambiance3.jpg){.img-fluid
 fig-alt="Wide Antarctic panorama with penguins
 visible in the foreground and mountains behind"}
-
-*Closing visual before the summary sections.*
 
 ## Lessons Learned
 
